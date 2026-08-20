@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security API Exercise — Client</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="badge">Security Anti-Pattern Demo</div>
+      <h1>Security API Exercise</h1>
+      <p class="subtitle">
+        Frontend client demonstrating the <code>x-api-key</code> client-side header anti-pattern.
+      </p>
+    </header>
+
+    <!-- Security Warning Banner -->
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <div class="warning-text">
+        <strong>Security Anti-Pattern in effect:</strong> This frontend application sends a static secret API key in the <code>x-api-key</code> HTTP header. Any client running this code can inspect the network tab or JavaScript source to extract the secret key.
+      </div>
+    </div>
+
+    <!-- Configuration Panel -->
+    <section class="card config-card">
+      <h2>Connection Configuration</h2>
+      <div class="config-grid">
+        <div class="input-group">
+          <label for="apiUrl">Backend API Base URL:</label>
+          <input type="text" id="apiUrl" value="http://localhost:8000" placeholder="http://localhost:8000" />
+        </div>
+        <div class="input-group">
+          <label for="apiKey">API Key (<code>x-api-key</code>):</label>
+          <input type="text" id="apiKey" value="security-exercise-secret-key-2026" placeholder="Enter API Key" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Controls -->
+    <section class="card actions-card">
+      <h2>Endpoint Actions</h2>
+      <div class="button-group primary-actions">
+        <button id="btnGetHealth" class="btn btn-secondary">
+          <span class="btn-method get">GET</span>
+          <span class="btn-text">Check Health <code>/health</code> (Public)</span>
+        </button>
+        <button id="btnGetData" class="btn btn-primary">
+          <span class="btn-method get">GET</span>
+          <span class="btn-text">Get Protected Data <code>/api/data</code></span>
+        </button>
+        <button id="btnPostData" class="btn btn-primary">
+          <span class="btn-method post">POST</span>
+          <span class="btn-text">Send POST Request <code>/api/data</code></span>
+        </button>
+      </div>
+
+      <div class="anti-pattern-tests">
+        <h3>Anti-Pattern & Error Testing</h3>
+        <p class="help-text">Test how the API handles missing or invalid authentication headers:</p>
+        <div class="button-group secondary-actions">
+          <button id="btnGetNoKey" class="btn btn-outline btn-warning">
+            <span class="btn-method get">GET</span>
+            <span>GET without API Key (Expect 401)</span>
+          </button>
+          <button id="btnGetWrongKey" class="btn btn-outline btn-danger">
+            <span class="btn-method get">GET</span>
+            <span>GET with Invalid Key (Expect 401)</span>
+          </button>
+          <button id="btnPostNoKey" class="btn btn-outline btn-warning">
+            <span class="btn-method post">POST</span>
+            <span>POST without API Key (Expect 401)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Response Display -->
+    <section class="card response-card">
+      <div class="response-header">
+        <h2>Response Viewer</h2>
+        <div id="statusBadge" class="status-badge status-idle">Ready</div>
+      </div>
+
+      <div class="meta-info" id="metaInfo" style="display: none;">
+        <div><strong>Request:</strong> <span id="reqMethod">GET</span> <span id="reqUrl">/api/data</span></div>
+        <div><strong>Header Sent:</strong> <code id="reqHeader">-</code></div>
+        <div><strong>Status Code:</strong> <span id="resStatus">-</span></div>
+      </div>
+
+      <div class="code-container">
+        <pre><code id="responseOutput">// Click one of the buttons above to send an API request...</code></pre>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Security Exercise Repository 2 &bull; Frontend Client</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
